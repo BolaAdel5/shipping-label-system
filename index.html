@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نظام طباعة ملصقات الشحن — بوسطه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="app-header">
+  <div class="header-logo">
+    <div class="logo-icon">B</div>
+    <div class="logo-text">
+      <span class="logo-name">بوسطه</span>
+      <span class="logo-sub">خدمات الشحن</span>
+    </div>
+  </div>
+
+  <h1 class="header-title">نظام طباعة ملصقات الشحن</h1>
+
+  <div class="header-status">
+    <span class="status-dot"></span>
+    جاهز للطباعة
+  </div>
+</header>
+
+<!-- ── TOAST ── -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ── MAIN ── -->
+<main class="app-main">
+
+  <!-- TOP GRID -->
+  <div class="top-grid">
+
+    <!-- ❶ FORM CARD -->
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">📋</span>
+        <h2>إدخال بيانات الشحنة</h2>
+        <button class="btn btn-sm btn-outline" id="btn-cancel" style="font-size:11px;padding:4px 10px;display:none">إلغاء التعديل</button>
+      </div>
+      <div class="card-body">
+
+        <div class="form-group">
+          <label class="form-label">رقم الفاتورة</label>
+          <input id="f-invoice" class="form-control" type="text" readonly placeholder="تلقائي">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">اسم العميل <span style="color:var(--danger)">*</span></label>
+          <input id="f-name" class="form-control" type="text" placeholder="مثال: أحمد محمد علي">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">العنوان <span style="color:var(--danger)">*</span></label>
+          <textarea id="f-address" class="form-control" placeholder="المحافظة - المنطقة - الشارع - رقم الشقة"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">رقم الهاتف <span style="color:var(--danger)">*</span></label>
+          <input id="f-phone" class="form-control" type="tel" placeholder="01XXXXXXXXX" dir="ltr" style="text-align:right">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">مبلغ التحصيل</label>
+          <div class="input-with-suffix">
+            <input id="f-amount" class="form-control" type="number" placeholder="0" style="padding-left:44px">
+            <span class="input-suffix">جنيه</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">نوع الخدمة</label>
+          <select id="f-service" class="form-control">
+            <option value="توصيل شحن">🚚 توصيل شحن</option>
+            <option value="استلام من المحل">🏪 استلام من المحل</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button id="btn-save" class="btn btn-success">
+            <span>💾</span> حفظ
+          </button>
+          <button id="btn-print" class="btn btn-primary">
+            <span>🖨️</span> طباعة
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ❷ PREVIEW CARD -->
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">👁️</span>
+        <h2>معاينة الملصق</h2>
+      </div>
+      <div class="card-body" style="padding:12px">
+        <div class="label-preview-wrapper">
+          <div class="label-card">
+
+            <!-- Logo -->
+            <div class="label-logo-row">
+              <div class="label-logo-icon">B</div>
+              <div>
+                <div class="label-company-name">بوسطه</div>
+                <div class="label-company-sub">خدمات الشحن</div>
+              </div>
+            </div>
+
+            <!-- Fields -->
+            <div class="label-row">
+              <span class="label-key">رقم الفاتورة:</span>
+              <span class="label-val" id="prev-invoice">—</span>
+            </div>
+            <div class="label-row">
+              <span class="label-key">العميل:</span>
+              <span class="label-val" id="prev-name">—</span>
+            </div>
+            <div class="label-row">
+              <span class="label-key">الهاتف:</span>
+              <span class="label-val" id="prev-phone" dir="ltr" style="text-align:right">—</span>
+            </div>
+            <div class="label-row">
+              <span class="label-key">العنوان:</span>
+              <span class="label-val" id="prev-address">—</span>
+            </div>
+            <div class="label-row">
+              <span class="label-key">مبلغ التحصيل:</span>
+              <span class="label-val" id="prev-amount" style="color:var(--primary);font-size:14px">—</span>
+            </div>
+            <div class="label-row">
+              <span class="label-key">نوع الخدمة:</span>
+              <span class="label-val" id="prev-service">—</span>
+            </div>
+
+            <hr class="label-divider">
+            <div class="label-footer">مطلوب تسليمه خلال 7 أيام عمل</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ❸ PRINT OPTIONS CARD -->
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">⚙️</span>
+        <h2>خيارات الطباعة</h2>
+      </div>
+      <div class="card-body">
+
+        <!-- Size -->
+        <div class="print-section-title">مقاس الطباعة</div>
+        <div class="radio-group">
+          <label class="radio-item active" data-size="8x15">
+            <input type="radio" name="print-size" value="8x15" checked>
+            <span class="radio-label">8 × 15 سم (طابعة حرارية)</span>
+          </label>
+          <label class="radio-item" data-size="10x15">
+            <input type="radio" name="print-size" value="10x15">
+            <span class="radio-label">10 × 15 سم (طابعة حرارية)</span>
+          </label>
+          <label class="radio-item" data-size="a4">
+            <input type="radio" name="print-size" value="a4">
+            <span class="radio-label">A4 (طابعة ليزر)</span>
+          </label>
+        </div>
+
+        <!-- Continuous -->
+        <div class="print-section-title">طباعة متصلة</div>
+        <label class="checkbox-item" id="continuous-label">
+          <input type="checkbox" id="continuous-check">
+          <span class="checkbox-label">طباعة أكثر من ملصق بشكل متصل</span>
+          <span style="font-size:16px">🔁</span>
+        </label>
+
+        <!-- Copies -->
+        <div class="copies-control" id="copies-row" style="display:none">
+          <span class="copies-label">عدد النسخ / الملصقات</span>
+          <button class="copies-btn" id="copies-minus">−</button>
+          <input class="copies-input form-control" type="number" id="copies-val" value="1" min="1" max="99">
+          <button class="copies-btn" id="copies-plus">+</button>
+        </div>
+
+        <!-- Printer type -->
+        <div class="print-section-title">الطابعة</div>
+        <div class="printer-select">
+          <select class="form-control" id="printer-type">
+            <option>🖨️ طابعة حرارية</option>
+            <option>🖨️ طابعة ليزر</option>
+            <option>🖨️ طابعة نافثة للحبر</option>
+          </select>
+        </div>
+
+        <div class="info-box">
+          <span>ℹ️</span>
+          <span>تأكد من تركيب الورق بشكل صحيح قبل الطباعة</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+  <!-- /TOP GRID -->
+
+
+  <!-- HISTORY CARD -->
+  <div class="card history-card">
+    <div class="history-toolbar">
+
+      <div class="search-box">
+        <input id="search-input" type="text" placeholder="بحث برقم الفاتورة أو اسم العميل أو رقم الهاتف...">
+        <span class="search-icon">🔍</span>
+      </div>
+
+      <div class="history-actions">
+        <span class="selected-count" id="selected-count"></span>
+        <button id="btn-delete-selected" class="btn btn-sm btn-danger" style="display:none">
+          🗑️ حذف المحدد
+        </button>
+        <button id="btn-print-selected" class="btn btn-sm btn-primary" disabled>
+          🖨️ طباعة المحدد (0)
+        </button>
+      </div>
+
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px"><input type="checkbox" id="select-all" style="accent-color:var(--primary);width:15px;height:15px;cursor:pointer;"></th>
+            <th>#</th>
+            <th>رقم الفاتورة</th>
+            <th>اسم العميل</th>
+            <th>رقم الهاتف</th>
+            <th>العنوان</th>
+            <th>نوع الخدمة</th>
+            <th>مبلغ التحصيل</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="shipments-tbody">
+          <tr><td colspan="9">
+            <div class="empty-state">
+              <span class="empty-icon">📦</span>
+              <p>لا توجد شحنات محفوظة بعد</p>
+            </div>
+          </td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="padding:10px 20px;border-top:1px solid var(--gray-100);font-size:12px;color:var(--gray-400);text-align:left">
+      2024 © بوسطه لخدمات الشحن — جميع الحقوق محفوظة
+    </div>
+  </div>
+
+</main>
+
+<script src="js/app.js"></script>
+
+<script>
+  // show cancel button when editing
+  const origEdit = window.editShipment;
+  window.editShipment = function(id) {
+    origEdit(id);
+    document.getElementById('btn-cancel').style.display = 'inline-flex';
+  };
+  document.getElementById('btn-cancel').addEventListener('click', () => {
+    document.getElementById('btn-cancel').style.display = 'none';
+  });
+</script>
+
+</body>
+</html>
